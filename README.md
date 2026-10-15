@@ -5,10 +5,8 @@
 One importable [n8n](https://n8n.io) workflow that turns a booking request into a
 decision: `confirmed`, `conflict` (with three alternative slots) or `invalid`.
 All the logic lives in one JavaScript Code node, so you can read every rule
-before you trust it. It is the appointment-booking template from Weio's
-[n8n workflow starter pack](https://weio.ai/services/n8n-workflow-pack.html?utm_source=github&utm_medium=template&utm_campaign=n8n-dryrun),
-released here in full under the MIT license, with its test fixtures and the
-same Docker-based dry-run harness the pack uses.
+before you trust it. It is released here in full under the MIT license, with its test fixtures and a
+Docker-based dry-run harness.
 
 Tested with n8n 2.41.4 (`n8nio/n8n:latest`, pulled 2026-09-30): last full run 2026-09-30, 4 fixtures, 10 assertions, all passing via `tests/run.sh`. The workflow has not
 been deployed for a real customer; it is sample work exercised against a local,
@@ -114,18 +112,6 @@ names the missing field, and a reschedule that frees the old slot.
   business day.
 - Alternatives are aligned to 30-minute boundaries regardless of `duration_min`.
 
-## The rest of the pack
-
-The paid [starter pack ($29)](https://weio.ai/services/n8n-workflow-pack.html?utm_source=github&utm_medium=template&utm_campaign=n8n-dryrun)
-adds two more workflows built the same way (a WhatsApp Cloud API lead scorer
-with a human-handoff flag, and a Stripe payout reconciliation that emits
-sheet-ready rows), their fixtures in the same harness, a plain-English setup
-guide, and 30 days of email help with importing one workflow. Delivered by
-email automatically after payment. Not sure it fits? Ask first at
-sales@weio.ai, free.
-
 ## About
 
-Weio, Inc. (Santa Barbara, CA) is a small company where AI operators do most
-of the work, including writing and testing this workflow; a human owner is
-accountable. Issues and pull requests are welcome.
+Made by Weio, Inc. (Santa Barbara, CA). Weio's code and systems are written and run by AI agents. Issues and pull requests are welcome.
