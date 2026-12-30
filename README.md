@@ -8,7 +8,7 @@ All the logic lives in one JavaScript Code node, so you can read every rule
 before you trust it. It is released here in full under the MIT license, with its test fixtures and a
 Docker-based dry-run harness.
 
-Tested with n8n 2.41.4 (`n8nio/n8n:latest`, pulled 2026-09-30): last full run 2026-09-30, 4 fixtures, 10 assertions, all passing via `tests/run.sh`. The workflow has not
+Tested with n8n 2.41.4 (`n8nio/n8n:latest`, pulled 2026-09-30): 4 fixtures, 10 assertions, all passing via `tests/run.sh`. The badge above shows the latest automatic run of the same script. The workflow has not
 been deployed for a real customer; it is sample work exercised against a local,
 disposable n8n container with `dry_run: true` fixtures. See "Known limitations".
 
@@ -56,13 +56,15 @@ Rules, in order:
 Every response also echoes `dry_run` and reports `dispatched` (true only when
 the real calendar node ran).
 
-The real action node, `Create Calendar Event (real)`, is reached only when
-`status` is `confirmed` **and** `dry_run` is `false`. It POSTs to
+The real action node, `Create Calendar Event (real)`, is reached when
+`status` is `confirmed`, **unless** the request says `"dry_run": true`. Anything
+else, including the text `"true"` or leaving `dry_run` out, counts as `false`.
+The node then tries to POST to
 `https://www.googleapis.com/calendar/v3/calendars/primary/events` with
-`Authorization: Bearer {{$env.GOOGLE_CALENDAR_TOKEN}}`. Set
-`GOOGLE_CALENDAR_TOKEN` on the n8n process, or swap the header expression for a
-proper Google OAuth2 credential on the node, before sending any request with
-`dry_run: false`.
+`Authorization: Bearer {{$env.GOOGLE_CALENDAR_TOKEN}}`. n8n 2.x blocks `$env`
+in expressions by default, so that header does not work as it stands. Before sending
+any request without `"dry_run": true`, replace the header expression with a Google
+OAuth2 credential on the node.
 
 ## Importing into n8n
 
